@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Entity
+@Table(name = "rol")
 @Data
 public class Rol {
     @Id

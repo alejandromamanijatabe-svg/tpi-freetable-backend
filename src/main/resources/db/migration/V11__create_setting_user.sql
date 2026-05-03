@@ -1,8 +1,8 @@
 CREATE TABLE settingUser (
-  idSettingUser INT NOT NULL AUTO_INCREMENT,
-  nombreUsuario VARCHAR(45) NOT NULL,
-  cantMesas INT NOT NULL DEFAULT 10,
-  imagenData mediumblob ,
-  PRIMARY KEY (idSettingUser));
+  id_setting_user INT NOT NULL AUTO_INCREMENT,
+  nombre_usuario VARCHAR(45) NOT NULL,
+  cant_mesas INT NOT NULL DEFAULT 10,
+  imagen_data mediumblob ,
+  PRIMARY KEY (id_setting_user));
 
-  INSERT INTO settinguser (nombreUsuario,cantMesas) VALUES ('admin',10);
+  INSERT INTO settinguser (nombre_usuario,cant_mesas) VALUES ('admin',10);

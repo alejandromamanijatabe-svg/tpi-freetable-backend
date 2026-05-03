@@ -7,6 +7,7 @@ import lombok.Data;
 
 
 @Entity
+@Table(name = "usuario")
 @Data
 public class User {
     @Id

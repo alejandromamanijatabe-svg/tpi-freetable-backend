@@ -1,11 +1,11 @@
 DROP TABLE IF EXISTS product;
 CREATE TABLE product (
-  idProduct int NOT NULL AUTO_INCREMENT,
+  id_product int NOT NULL AUTO_INCREMENT,
   name varchar(45) NOT NULL,
   image varchar(500) NOT NULL,
   price double NOT NULL,
-  cantProduct INT NOT NULL DEFAULT 1,
-  PRIMARY KEY (idProduct)
+  cant_product INT NOT NULL DEFAULT 1,
+  PRIMARY KEY (id_product)
 );
 
 
