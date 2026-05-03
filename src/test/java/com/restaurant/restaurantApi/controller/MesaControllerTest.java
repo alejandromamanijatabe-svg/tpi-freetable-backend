@@ -1,4 +1,5 @@
 package com.restaurant.restaurantApi.controller;
+import com.restaurant.restaurantApi.enums.MesaStatus;
 import com.restaurant.restaurantApi.jwt.JwtProvider;
 import com.restaurant.restaurantApi.model.Mesa;
 import com.restaurant.restaurantApi.service.inter.IMesaService;
@@ -41,7 +42,7 @@ public class MesaControllerTest {
         Mesa mesa = new Mesa();
         mesa.setNumeroMesa(5);
         mesa.setPositionMesa(5);
-        mesa.setEstadoMesa("Disponible");
+        mesa.setEstadoMesa(MesaStatus.DISPONIBLE);
         this.mesaService.saveMesa(mesa);
     }
 
@@ -55,7 +56,7 @@ public class MesaControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$.idMesa").exists())
                 .andExpect(MockMvcResultMatchers.jsonPath("$.estadoMesa").value("Disponible"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.numeroMesa").value(80))
-                .andExpect(MockMvcResultMatchers.jsonPath("$.positionMesa").value(20));;
+                .andExpect(MockMvcResultMatchers.jsonPath("$.positionMesa").value(20));
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.restaurant.restaurantApi.controller;
 
+import com.restaurant.restaurantApi.enums.OrderStatus;
 import com.restaurant.restaurantApi.jwt.JwtProvider;
 import com.restaurant.restaurantApi.model.Order;
 import com.restaurant.restaurantApi.service.inter.IOrderService;
@@ -14,6 +15,8 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+
+import java.time.LocalDateTime;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
@@ -45,8 +48,8 @@ public class OrderControllerTest {
     public void setUp() {
         this.token = this.jwtProvider.generateTokenByUsername("admin");
         Order order = new com.restaurant.restaurantApi.model.Order();
-        order.setDateOrder("25-11-2022 14:00");
-        order.setStatusOrder("PAGADO");
+        order.setDateOrder(LocalDateTime.parse("2022-11-25T14:00:00"));
+        order.setStatusOrder(OrderStatus.PAGADO);
         order.setTotalPrice(100d);
         this.orderService.saveOrder(order);
     }
